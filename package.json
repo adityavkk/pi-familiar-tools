@@ -1,0 +1,54 @@
+{
+  "name": "pi-familiar-tools",
+  "version": "0.1.0",
+  "description": "Provider-familiar Claude, Codex, and Gemini tool surfaces for the Pi coding agent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "adityavkk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityavkk/pi-familiar-tools.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adityavkk/pi-familiar-tools/issues"
+  },
+  "homepage": "https://github.com/adityavkk/pi-familiar-tools#readme",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "pi-extension",
+    "claude",
+    "codex",
+    "gemini",
+    "tools"
+  ],
+  "files": [
+    "extensions",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test extensions/provider-tool-profiles/*.test.ts extensions/provider-tool-profiles/tools/*.test.ts",
+    "check:pi": "bun extensions/provider-tool-profiles/scripts/check-pi-compat.ts --mode locked",
+    "check:letta": "bun extensions/provider-tool-profiles/scripts/check-letta-drift.ts --ref main",
+    "typecheck:activation": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --types bun extensions/provider-tool-profiles/types.ts extensions/provider-tool-profiles/config.ts extensions/provider-tool-profiles/tool-activation.ts extensions/provider-tool-profiles/tool-activation.test.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/provider-tool-profiles/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@mariozechner/pi-ai": "^0.66.1",
+    "@mariozechner/pi-coding-agent": "^0.73.1",
+    "@mariozechner/pi-tui": "^0.73.1",
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}
